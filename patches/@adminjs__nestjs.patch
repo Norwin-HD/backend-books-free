@@ -1,0 +1,18 @@
+diff --git a/package.json b/package.json
+index 05e60ddf8187c27a3162e92d607308dcc775116e..cde97f42297c5718308413f098fd02ae40781e78 100644
+--- a/package.json
++++ b/package.json
+@@ -4,10 +4,12 @@
+   "type": "module",
+   "exports": {
+     ".": {
++      "types": "./index.d.ts",
+       "import": "./build/index.js",
+-      "types": "./types/index.d.ts"
++      "require": "./build/index.js"
+     }
+   },
++  "./package.json": "./package.json",
+   "private": false,
+   "repository": "git@github.com:SoftwareBrothers/adminjs-nestjs.git",
+   "license": "MIT",

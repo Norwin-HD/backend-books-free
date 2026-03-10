@@ -1,0 +1,20 @@
+diff --git a/package.json b/package.json
+index cb57e32c7e0d2343f55919c0041714fe8376eee0..138416c7fb2568ef9f9dd58908a7ca4a3d70d97f 100644
+--- a/package.json
++++ b/package.json
+@@ -1,11 +1,13 @@
+ {
+   "name": "@adminjs/typeorm",
+-  "type": "module",
++  "main": "./lib/index.js",
+   "exports": {
+     ".": {
+       "import": "./lib/index.js",
++      "require": "./lib/index.js",
+       "types": "./lib/index.d.ts"
+-    }
++    },
++    "./package.json": "./package.json"
+   },
+   "version": "5.0.1",
+   "description": "TypeORM adapter for AdminJS",
