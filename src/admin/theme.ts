@@ -1,0 +1,47 @@
+export const adminBranding = {
+  companyName: 'LibraryOps',
+  withMadeWithLove: false,
+  theme: {
+    colors: {
+      primary100: '#1F4B99',
+      primary80: '#3362B6',
+      primary60: '#6C8FC7',
+      primary40: '#A7BEDD',
+      primary20: '#D9E4F2',
+      accent: '#2F3C4D',
+      text: '#1D2A36',
+      grey100: '#1D2A36',
+      grey80: '#4F5F70',
+      grey60: '#768596',
+      grey40: '#B2BCC8',
+      grey20: '#EAF0F5',
+      bg: '#F3F6F9',
+      filterBg: '#F7F9FB',
+      container: '#FFFFFF',
+      sidebar: '#FFFFFF',
+      border: '#D8E0E8',
+      separator: '#D8E0E8',
+      inputBorder: '#B9C4D1',
+      success: '#0D7A57',
+      successDark: '#09543C',
+      successLight: '#E8F6F1',
+      error: '#C93D3D',
+      errorDark: '#8C1D1D',
+      errorLight: '#FBEDED',
+      warning: '#A36A00',
+      warningDark: '#7A4F00',
+      warningLight: '#FFF4DF',
+      info: '#1F4B99',
+      infoDark: '#15356D',
+      infoLight: '#E1EBFA',
+      highlight: '#EEF3F8',
+      love: '#1F4B99',
+    },
+  },
+};
+
+export const adminAssets = {
+  styles: [
+    'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap',
+  ],
+};

@@ -98,7 +98,7 @@ const Dashboard = () => {
       }
     };
 
-    loadDashboard();
+    void loadDashboard();
 
     return () => {
       mounted = false;
@@ -150,23 +150,16 @@ const Dashboard = () => {
   const maxGenreCount = data.popularGenres[0]?.booksCount ?? 1;
 
   return (
-    <Box
-      minHeight="100vh"
-      p={['default', 'xl']}
-      style={{
-        background:
-          'radial-gradient(circle at 10% 0%, #f4f1eb 0, transparent 30%), radial-gradient(circle at 100% 100%, #e7e0d6 0, transparent 28%), #f8f6f2',
-      }}
-    >
+    <Box minHeight="100vh" p={['default', 'xl']} bg="bg">
       <Box maxWidth={1280} mx="auto" display="grid" style={{ gap: '24px' }}>
         <Box
           variant="container"
           p={['xl', 'xxl']}
+          border="1px solid"
+          borderColor="border"
           style={{
-            border: '1px solid #d9d2c7',
-            borderRadius: '22px',
-            background: 'linear-gradient(135deg, #f3eee7 0%, #ebe5dc 100%)',
-            boxShadow: '0 16px 40px rgba(48, 43, 37, 0.08)',
+            borderRadius: '18px',
+            boxShadow: '0 12px 32px rgba(23, 42, 63, 0.08)',
           }}
         >
           <Box
@@ -177,18 +170,11 @@ const Dashboard = () => {
             style={{ gap: '16px' }}
           >
             <Box maxWidth={760}>
-              <Badge
-                outline
-                style={{ letterSpacing: '0.08em', textTransform: 'uppercase' }}
-              >
-                Biblioteca administrativa
-              </Badge>
-              <H2 mt="lg" mb="sm" style={{ color: '#2a2723', fontWeight: 700 }}>
+              <Badge outline>Biblioteca administrativa</Badge>
+              <H2 mt="lg" mb="sm">
                 Dashboard operativo del catalogo
               </H2>
-              <Text
-                style={{ color: '#666159', lineHeight: 1.7, fontSize: '15px' }}
-              >
+              <Text color="grey80" style={{ lineHeight: 1.7 }}>
                 Vista ejecutiva del fondo bibliografico con inventario real,
                 cobertura disponible, generos con mayor presencia y titulos mas
                 recientes cargados al sistema.
@@ -203,12 +189,10 @@ const Dashboard = () => {
                   height={84}
                 />
               </Box>
-              <Text fontWeight="bold" style={{ color: '#4e463c' }}>
+              <Text fontWeight="bold" color="grey100">
                 Actualizado
               </Text>
-              <Text style={{ color: '#6f685e' }}>
-                {formatDate(data.generatedAt)}
-              </Text>
+              <Text color="grey60">{formatDate(data.generatedAt)}</Text>
             </Box>
           </Box>
 
@@ -225,26 +209,17 @@ const Dashboard = () => {
                 key={card.label}
                 variant="container"
                 p="lg"
+                border="1px solid"
+                borderColor="border"
                 style={{
-                  borderRadius: '16px',
-                  border: '1px solid #d8d1c5',
-                  background: 'rgba(255, 255, 255, 0.76)',
-                  backdropFilter: 'blur(8px)',
+                  borderRadius: '14px',
                 }}
               >
-                <Text
-                  style={{
-                    color: '#70695f',
-                    fontSize: '13px',
-                    marginBottom: '8px',
-                  }}
-                >
+                <Text color="grey60" style={{ marginBottom: '8px' }}>
                   {card.label}
                 </Text>
-                <H2 my="0" style={{ color: '#2c2925', fontSize: '28px' }}>
-                  {card.value}
-                </H2>
-                <Text mt="sm" style={{ color: '#5e685e', fontSize: '13px' }}>
+                <H2 my="0">{card.value}</H2>
+                <Text mt="sm" color="grey80">
                   {card.detail}
                 </Text>
               </Box>
@@ -262,15 +237,13 @@ const Dashboard = () => {
           <Box
             variant="container"
             p={['lg', 'xl']}
+            border="1px solid"
+            borderColor="border"
             style={{
-              borderRadius: '20px',
-              border: '1px solid #ddd5ca',
-              background: '#fcfbf8',
+              borderRadius: '16px',
             }}
           >
-            <H5 mb="lg" style={{ color: '#2d2924' }}>
-              Generos con mayor representacion
-            </H5>
+            <H5 mb="lg">Generos con mayor representacion</H5>
 
             <Box display="grid" style={{ gap: '12px' }}>
               {data.popularGenres.map((genre) => {
@@ -282,10 +255,11 @@ const Dashboard = () => {
                   <Box
                     key={genre.name}
                     p="lg"
+                    border="1px solid"
+                    borderColor="border"
+                    bg="filterBg"
                     style={{
-                      borderRadius: '14px',
-                      border: '1px solid #e1d9cf',
-                      background: '#f3efe8',
+                      borderRadius: '12px',
                     }}
                   >
                     <Box
@@ -295,7 +269,7 @@ const Dashboard = () => {
                       mb="sm"
                       style={{ gap: '12px' }}
                     >
-                      <Text fontWeight="bold" style={{ color: '#2e2a25' }}>
+                      <Text fontWeight="bold" color="grey100">
                         {genre.name}
                       </Text>
                       <Badge outline>
@@ -308,17 +282,16 @@ const Dashboard = () => {
                       style={{
                         height: '9px',
                         borderRadius: '999px',
-                        background: '#ddd4c7',
+                        background: '#EAF0F5',
                         overflow: 'hidden',
                       }}
                     >
                       <Box
+                        bg="primary100"
                         style={{
                           height: '100%',
                           width: `${width}%`,
                           borderRadius: '999px',
-                          background:
-                            'linear-gradient(90deg, #7a6b57 0%, #534637 100%)',
                         }}
                       />
                     </Box>
@@ -338,25 +311,24 @@ const Dashboard = () => {
           <Box
             variant="container"
             p={['lg', 'xl']}
+            border="1px solid"
+            borderColor="border"
             style={{
-              borderRadius: '20px',
-              border: '1px solid #ddd5ca',
-              background: '#fcfbf8',
+              borderRadius: '16px',
             }}
           >
-            <H5 mb="lg" style={{ color: '#2d2924' }}>
-              Titulos recientes del catalogo
-            </H5>
+            <H5 mb="lg">Titulos recientes del catalogo</H5>
 
             <Box display="grid" style={{ gap: '12px' }}>
               {data.recentBooks.map((book) => (
                 <Box
                   key={book.id}
                   p="lg"
+                  border="1px solid"
+                  borderColor="border"
+                  bg="container"
                   style={{
-                    borderRadius: '14px',
-                    border: '1px solid #e3dbd0',
-                    background: '#ffffff',
+                    borderRadius: '12px',
                   }}
                 >
                   <Box
@@ -366,22 +338,13 @@ const Dashboard = () => {
                     style={{ gap: '12px' }}
                   >
                     <Box>
-                      <Text
-                        fontWeight="bold"
-                        style={{ color: '#2d2924', fontSize: '15px' }}
-                      >
+                      <Text fontWeight="bold" color="grey100">
                         {book.title}
                       </Text>
-                      <Text
-                        mt="xs"
-                        style={{ color: '#6a645d', fontSize: '13px' }}
-                      >
+                      <Text mt="xs" color="grey80">
                         {book.author}
                       </Text>
-                      <Text
-                        mt="xs"
-                        style={{ color: '#827a71', fontSize: '12px' }}
-                      >
+                      <Text mt="xs" color="grey60">
                         {formatDate(book.publishedDate)}
                       </Text>
                     </Box>
@@ -390,14 +353,7 @@ const Dashboard = () => {
                     </Badge>
                   </Box>
 
-                  <Text
-                    mt="md"
-                    style={{
-                      color: '#71695f',
-                      fontSize: '13px',
-                      lineHeight: 1.6,
-                    }}
-                  >
+                  <Text mt="md" color="grey80" style={{ lineHeight: 1.6 }}>
                     {book.genres.length
                       ? book.genres.join(' • ')
                       : 'Sin genero asignado'}

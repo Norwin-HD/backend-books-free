@@ -11,6 +11,7 @@ import { Author } from './author/identities/author.identity';
 import { Books } from './books/entities/books.entity';
 import { StateBooks } from './books/enum/stateBooks';
 import { Components, componentLoader } from './admin';
+import { adminAssets, adminBranding } from './admin/theme';
 
 import 'dotenv/config';
 
@@ -33,11 +34,9 @@ const authenticate = async (email: string, password: string) => {
       AdminModule.createAdminAsync({
         useFactory: async () => {
           const AdminJS = await import('adminjs');
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
           const AdminJSTypeORM: any = await import('@adminjs/typeorm');
 
           AdminJS.default.registerAdapter({
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
             Resource: AdminJSTypeORM.Resource,
             Database: AdminJSTypeORM.Database,
           });
@@ -46,37 +45,32 @@ const authenticate = async (email: string, password: string) => {
             adminJsOptions: {
               rootPath: '/admin',
               resources: [Books, Author, Genre],
+              branding: adminBranding,
+              assets: adminAssets,
               componentLoader,
               dashboard: {
                 component: Components.Dashboard,
                 handler: async () => {
-                  const [
-                    totalBooks,
-                    availableBooks,
-                    totalAuthors,
-                    totalGenres,
-                    popularGenres,
-                    recentBooks,
-                  ] = await Promise.all([
-                    Books.count(),
-                    Books.countBy({ isActive: StateBooks.DISPONIBLE }),
-                    Author.count(),
-                    Genre.count(),
-                    Genre.createQueryBuilder('genre')
-                      .leftJoin('genre.books', 'book')
-                      .select('genre.name', 'name')
-                      .addSelect('COUNT(book.id)', 'booksCount')
-                      .groupBy('genre.id')
-                      .addGroupBy('genre.name')
-                      .orderBy('COUNT(book.id)', 'DESC')
-                      .limit(4)
-                      .getRawMany<{ name: string; booksCount: string }>(),
-                    Books.find({
-                      relations: { author: true, genres: true },
-                      order: { publishedDate: 'DESC' },
-                      take: 4,
-                    }),
-                  ]);
+                  const totalBooks = await Books.count();
+                  const availableBooks = await Books.countBy({
+                    isActive: StateBooks.DISPONIBLE,
+                  });
+                  const totalAuthors = await Author.count();
+                  const totalGenres = await Genre.count();
+                  const popularGenres = await Genre.createQueryBuilder('genre')
+                    .leftJoin('genre.books', 'book')
+                    .select('genre.name', 'name')
+                    .addSelect('COUNT(book.id)', 'booksCount')
+                    .groupBy('genre.id')
+                    .addGroupBy('genre.name')
+                    .orderBy('COUNT(book.id)', 'DESC')
+                    .limit(4)
+                    .getRawMany<{ name: string; booksCount: string }>();
+                  const recentBooks = await Books.find({
+                    relations: { author: true, genres: true },
+                    order: { publishedDate: 'DESC' },
+                    take: 4,
+                  });
 
                   const availabilityRate = totalBooks
                     ? Number(((availableBooks / totalBooks) * 100).toFixed(1))
@@ -122,7 +116,6 @@ const authenticate = async (email: string, password: string) => {
       }),
     ),
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.HOST_DB!,
@@ -131,7 +124,7 @@ const authenticate = async (email: string, password: string) => {
       password: process.env.PASSWORD_BD!,
       database: process.env.NAME_BD!,
       entities: [Books, Author, Genre],
-      synchronize: true,
+      synchronize: process.env.TYPEORM_SYNCHRONIZE === 'true',
       autoLoadEntities: true,
     }),
     BooksModule,

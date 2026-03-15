@@ -32,13 +32,15 @@ export class BooksService {
       await this.authorsRepository.save(author);
     }
 
-    const genresEntities = await Promise.all(
-      genres.map(async (name) => {
-        const genre = await this.genresRepository.findOneBy({ name });
-        if (genre) return genre;
-        return this.genresRepository.create({ name });
-      }),
-    );
+    const genresEntities: Genre[] = [];
+    for (const name of genres) {
+      const genre = await this.genresRepository.findOneBy({ name });
+      if (genre) {
+        genresEntities.push(genre);
+        continue;
+      }
+      genresEntities.push(this.genresRepository.create({ name }));
+    }
 
     const newBook = this.booksRepository.create({
       ...bookData,
