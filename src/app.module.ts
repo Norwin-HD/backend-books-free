@@ -9,6 +9,8 @@ import { GenreModule } from './genre/genre.module';
 import { Genre } from './genre/entities/genre.entity';
 import { Author } from './author/identities/author.identity';
 import { Books } from './books/entities/books.entity';
+import { StateBooks } from './books/enum/stateBooks';
+import { Components, componentLoader } from './admin';
 
 import 'dotenv/config';
 
@@ -44,6 +46,66 @@ const authenticate = async (email: string, password: string) => {
             adminJsOptions: {
               rootPath: '/admin',
               resources: [Books, Author, Genre],
+              componentLoader,
+              dashboard: {
+                component: Components.Dashboard,
+                handler: async () => {
+                  const [
+                    totalBooks,
+                    availableBooks,
+                    totalAuthors,
+                    totalGenres,
+                    popularGenres,
+                    recentBooks,
+                  ] = await Promise.all([
+                    Books.count(),
+                    Books.countBy({ isActive: StateBooks.DISPONIBLE }),
+                    Author.count(),
+                    Genre.count(),
+                    Genre.createQueryBuilder('genre')
+                      .leftJoin('genre.books', 'book')
+                      .select('genre.name', 'name')
+                      .addSelect('COUNT(book.id)', 'booksCount')
+                      .groupBy('genre.id')
+                      .addGroupBy('genre.name')
+                      .orderBy('COUNT(book.id)', 'DESC')
+                      .limit(4)
+                      .getRawMany<{ name: string; booksCount: string }>(),
+                    Books.find({
+                      relations: { author: true, genres: true },
+                      order: { publishedDate: 'DESC' },
+                      take: 4,
+                    }),
+                  ]);
+
+                  const availabilityRate = totalBooks
+                    ? Number(((availableBooks / totalBooks) * 100).toFixed(1))
+                    : 0;
+
+                  return {
+                    metrics: {
+                      totalBooks,
+                      availableBooks,
+                      totalAuthors,
+                      totalGenres,
+                      availabilityRate,
+                    },
+                    popularGenres: popularGenres.map((genre) => ({
+                      name: genre.name,
+                      booksCount: Number(genre.booksCount),
+                    })),
+                    recentBooks: recentBooks.map((book) => ({
+                      id: book.id,
+                      title: book.title,
+                      publishedDate: book.publishedDate,
+                      status: book.isActive,
+                      author: book.author?.name ?? 'Sin autor asignado',
+                      genres: book.genres?.map((genre) => genre.name) ?? [],
+                    })),
+                    generatedAt: new Date().toISOString(),
+                  };
+                },
+              },
             },
             auth: {
               authenticate,
